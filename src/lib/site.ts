@@ -9,18 +9,19 @@ export const site = {
   tagline: "Solar power by day. Security by night.",
   description:
     "Solar systems, CCTV and networking for homes, shops and offices. Designed, installed and looked after by one team.",
-  city: "Lahore",
-  serviceAreas: ["Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Gujranwala", "Sialkot"],
-  address: "Office 12, Main Boulevard, Gulberg III, Lahore",
-  phone: "+92 300 0000000",
-  phoneHref: "tel:+923000000000",
+  city: "Wah Cantt",
+  serviceAreas: ["Wah Cantt", "Islamabad", "Rawalpindi", "Attock", "Taxila", "Hasan Abdal"],
+  address: "New City, Wah Cantt",
+  phone: "+92 301 9037301",
+  phoneHref: "tel:+923019037301",
   // WhatsApp number in international format, digits only
-  whatsapp: "923000000000",
+  whatsapp: "923019037301",
   email: "info@suncrest.pk",
   hours: "Mon to Sat, 9:00 am to 7:00 pm",
   founded: 2016,
+  founder: "Nouman",
   mapEmbed:
-    "https://www.google.com/maps?q=Gulberg%20III%20Lahore&output=embed",
+    "https://www.google.com/maps?q=New%20City%20Wah%20Cantt&output=embed",
   socials: {
     facebook: "https://facebook.com/",
     instagram: "https://instagram.com/",
@@ -37,7 +38,7 @@ export const site = {
 // client's current prices before going live.
 export const solarPricing = {
   tariffPerUnit: 62, // PKR per kWh, typical residential slab
-  unitsPerKwPerDay: 4.1, // average generation in Punjab
+  unitsPerKwPerDay: 4.1, // average generation around Islamabad and Attock
   panelWatts: 585,
   panelAreaSqft: 28,
   costPerKw: {
@@ -46,6 +47,14 @@ export const solarPricing = {
     offgrid: 135000,
   },
   batteryCost: 380000, // ~5 kWh lithium pack
+};
+
+// Shown in the footer credit
+export const developer = {
+  name: "Ahmad",
+  phone: "0315 5415447",
+  phoneHref: "tel:+923155415447",
+  github: "https://github.com/oye-ahmad",
 };
 
 export const nav = [

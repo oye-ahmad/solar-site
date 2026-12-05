@@ -74,31 +74,31 @@ export function CoveragePlanner() {
   const pct = Math.round(covered * 100);
 
   return (
-    <div className="grid overflow-hidden rounded-[2rem] border border-white/10 bg-dusk lg:grid-cols-[1.35fr_1fr]">
-      <div className="relative bg-[#0c1626] p-4 sm:p-6">
+    <div className="grid overflow-hidden rounded-[2rem] border border-line bg-surface lg:grid-cols-[1.35fr_1fr]">
+      <div className="relative bg-tint p-3 sm:p-6">
         <svg viewBox="0 0 600 420" className="h-auto w-full" role="img" aria-label={`Plot plan with ${active.length} cameras covering ${pct}% of the outdoor area`}>
           <defs>
             <radialGradient id="cone" r="1">
-              <stop offset="0" stopColor="#35d0e0" stopOpacity=".55" />
-              <stop offset="1" stopColor="#35d0e0" stopOpacity=".08" />
+              <stop offset="0" stopColor="#3ec4cf" stopOpacity=".6" />
+              <stop offset="1" stopColor="#3ec4cf" stopOpacity=".25" />
             </radialGradient>
             <clipPath id="plotClip">
               <rect x={PLOT.x} y={PLOT.y} width={PLOT.w} height={PLOT.h} />
             </clipPath>
             <pattern id="grass" width="12" height="12" patternUnits="userSpaceOnUse">
-              <rect width="12" height="12" fill="#13233a" />
-              <circle cx="3" cy="3" r=".8" fill="#1d3352" />
+              <rect width="12" height="12" fill="#dcefd9" />
+              <circle cx="3" cy="3" r=".9" fill="#c4e2bf" />
             </pattern>
           </defs>
           {/* street */}
-          <rect x="0" y="404" width="600" height="16" fill="#0a111d" />
+          <rect x="0" y="404" width="600" height="16" fill="#b9c4cf" />
           {/* plot + boundary wall */}
-          <rect x={PLOT.x} y={PLOT.y} width={PLOT.w} height={PLOT.h} fill="url(#grass)" stroke="#8c9ab0" strokeWidth="4" />
-          <line x1={GATE.x1} y1={GATE.y} x2={GATE.x2} y2={GATE.y} stroke="#0c1626" strokeWidth="6" />
-          <line x1={GATE.x1} y1={GATE.y} x2={GATE.x2} y2={GATE.y} stroke="#ffb020" strokeWidth="2" strokeDasharray="6 5" />
-          <text x={(GATE.x1 + GATE.x2) / 2} y="417" textAnchor="middle" fill="#8c9ab0" fontSize="11">gate</text>
+          <rect x={PLOT.x} y={PLOT.y} width={PLOT.w} height={PLOT.h} fill="url(#grass)" stroke="#4a5d73" strokeWidth="4" />
+          <line x1={GATE.x1} y1={GATE.y} x2={GATE.x2} y2={GATE.y} stroke="#eaf3f8" strokeWidth="6" />
+          <line x1={GATE.x1} y1={GATE.y} x2={GATE.x2} y2={GATE.y} stroke="#a85a00" strokeWidth="2.5" strokeDasharray="6 5" />
+          <text x={(GATE.x1 + GATE.x2) / 2} y="417" textAnchor="middle" fill="#12243a" fontSize="11" fontWeight="600">gate</text>
           {/* driveway */}
-          <rect x="370" y="280" width="110" height="120" fill="#1a2b45" />
+          <rect x="370" y="280" width="110" height="120" fill="#d5dde5" />
           {/* coverage */}
           <g clipPath="url(#plotClip)">
           {active.map((c) => (
@@ -113,11 +113,11 @@ export function CoveragePlanner() {
           ))}
           </g>
           {/* house */}
-          <rect x={HOUSE.x} y={HOUSE.y} width={HOUSE.w} height={HOUSE.h} rx="4" fill="#eef1f5" />
-          <text x={HOUSE.x + HOUSE.w / 2} y={HOUSE.y + HOUSE.h / 2 + 6} textAnchor="middle" fill="#0f1b2d" fontSize="18" fontWeight="700">House</text>
+          <rect x={HOUSE.x} y={HOUSE.y} width={HOUSE.w} height={HOUSE.h} rx="4" fill="#12243a" />
+          <text x={HOUSE.x + HOUSE.w / 2} y={HOUSE.y + HOUSE.h / 2 + 6} textAnchor="middle" fill="#ffffff" fontSize="18" fontWeight="700">House</text>
           {/* blind spots */}
           {blind.map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.2" fill="#ff5d5d" opacity=".7" />
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.2" fill="#e5484d" opacity=".75" />
           ))}
           {/* cameras */}
           {CAMS.map((c) => {
@@ -125,31 +125,31 @@ export function CoveragePlanner() {
             return (
               <g key={c.id} onClick={() => toggle(c.id)} className="cursor-pointer" role="button" aria-label={`${isOn ? "Remove" : "Add"} ${c.label} camera`}>
                 <circle cx={c.x} cy={c.y} r="16" fill="transparent" />
-                <circle cx={c.x} cy={c.y} r="9" fill={isOn ? "#35d0e0" : "#0f1b2d"} stroke={isOn ? "#0f1b2d" : "#8c9ab0"} strokeWidth="2.5" strokeDasharray={isOn ? undefined : "3 3"} />
-                {isOn && <circle cx={c.x} cy={c.y} r="3" fill="#0f1b2d" />}
+                <circle cx={c.x} cy={c.y} r="9" fill={isOn ? "#3ec4cf" : "#ffffff"} stroke={isOn ? "#12243a" : "#4a5d73"} strokeWidth="2.5" strokeDasharray={isOn ? undefined : "3 3"} />
+                {isOn && <circle cx={c.x} cy={c.y} r="3" fill="#12243a" />}
               </g>
             );
           })}
         </svg>
-        <p className="mt-3 flex items-center gap-4 text-xs text-slate">
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg">
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-signal" /> camera</span>
-          <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#ff5d5d]" /> blind spot</span>
+          <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#e5484d]" /> blind spot</span>
           <span>Tap a dot on the plan to add or remove a camera</span>
         </p>
       </div>
 
       <div className="flex flex-col p-6 sm:p-10">
-        <p className="text-slate">Outdoor area covered</p>
-        <p className="font-display mt-1 text-7xl font-extrabold tabular-nums text-signal">{pct}%</p>
-        <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
-          <motion.div className="h-full rounded-full bg-signal" animate={{ width: `${pct}%` }} transition={{ type: "spring", bounce: 0.15 }} />
+        <p className="text-muted">Outdoor area covered</p>
+        <p className="font-display mt-1 text-6xl font-extrabold tabular-nums text-teal-deep sm:text-7xl">{pct}%</p>
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-tint">
+          <motion.div className="h-full rounded-full bg-[linear-gradient(90deg,#3ec4cf,#2f9e6e)]" animate={{ width: `${pct}%` }} transition={{ type: "spring", bounce: 0.15 }} />
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2">
           {PRESETS.map((p) => {
             const same = p.ids.length === on.length && p.ids.every((i) => on.includes(i));
             return (
-              <button key={p.name} onClick={() => setOn(p.ids)} aria-pressed={same} className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${same ? "border-signal bg-signal/10 text-signal" : "border-white/15 hover:border-white/35"}`}>
+              <button key={p.name} onClick={() => setOn(p.ids)} aria-pressed={same} className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${same ? "border-teal-deep bg-teal-deep text-white" : "border-line text-fg hover:border-teal-deep"}`}>
                 {p.name}
               </button>
             );
@@ -159,8 +159,8 @@ export function CoveragePlanner() {
         <ul className="mt-6 grid grid-cols-2 gap-2 text-sm">
           {CAMS.map((c) => (
             <li key={c.id}>
-              <label className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-white/5">
-                <input type="checkbox" checked={on.includes(c.id)} onChange={() => toggle(c.id)} className="h-4 w-4 accent-[#35d0e0]" />
+              <label className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 text-fg hover:bg-tint">
+                <input type="checkbox" checked={on.includes(c.id)} onChange={() => toggle(c.id)} className="h-4 w-4 accent-[#0b6f7d]" />
                 {c.label}
               </label>
             </li>
@@ -171,7 +171,7 @@ export function CoveragePlanner() {
           href={waLink(`Assalam o Alaikum. I'd like a quote for a ${active.length}-camera system covering: ${active.map((c) => c.label).join(", ")}.`)}
           target="_blank"
           rel="noreferrer"
-          className="mt-auto rounded-full bg-signal px-6 py-3.5 text-center font-semibold text-ink transition hover:brightness-110 max-lg:mt-8"
+          className="mt-auto rounded-full bg-signal px-6 py-3.5 text-center font-semibold text-navy transition hover:brightness-110 max-lg:mt-8"
         >
           Get a quote for {active.length} camera{active.length === 1 ? "" : "s"}
         </a>

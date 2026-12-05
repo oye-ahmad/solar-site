@@ -11,10 +11,10 @@ export function ProjectGrid() {
   const list = projects.filter((p) => f === "All" || p.kind === f);
   return (
     <>
-      <div role="tablist" aria-label="Filter projects" className="inline-flex flex-wrap gap-1 rounded-full border border-white/10 bg-dusk p-1">
+      <div role="tablist" aria-label="Filter projects" className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-white p-1 shadow-sm">
         {filters.map((x) => (
-          <button key={x} role="tab" aria-selected={f === x} onClick={() => setF(x)} className={`relative rounded-full px-5 py-2.5 text-sm font-semibold ${f === x ? "text-ink" : "text-chalk/75 hover:text-chalk"}`}>
-            {f === x && <motion.span layoutId="proj-pill" className="absolute inset-0 rounded-full bg-chalk" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+          <button key={x} role="tab" aria-selected={f === x} onClick={() => setF(x)} className={`relative rounded-full px-5 py-2.5 text-sm font-semibold ${f === x ? "text-white" : "text-fg/80 hover:text-fg"}`}>
+            {f === x && <motion.span layoutId="proj-pill" className="absolute inset-0 rounded-full bg-navy" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
             <span className="relative">{x}</span>
           </button>
         ))}

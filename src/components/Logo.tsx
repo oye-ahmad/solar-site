@@ -18,7 +18,7 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
         })}
       </g>
       <circle cx="24" cy="24" r="13" fill="#ffb020" />
-      <g fill="#0f1b2d">
+      <g fill="#12243a">
         {blades.map((deg) => (
           <path key={deg} d="M24 24 L24 13.5 A10.5 10.5 0 0 1 33.1 18.75 Z" transform={`rotate(${deg} 24 24)`} opacity={0.18 + deg / 600} />
         ))}
@@ -28,13 +28,13 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
-export function Logo({ light = true }: { light?: boolean }) {
+export function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />
-      <span className={`font-display text-xl font-bold leading-none ${light ? "text-chalk" : "text-ink"}`}>
+      <span className={`font-display text-xl font-bold leading-none ${light ? "text-white" : "text-fg"}`}>
         Suncrest
-        <span className="block text-[0.62rem] font-medium tracking-[0.08em] text-slate">Energy &amp; Security</span>
+        <span className={`block text-[0.62rem] font-medium tracking-[0.08em] ${light ? "text-white/75" : "text-muted"}`}>Energy &amp; Security</span>
       </span>
     </span>
   );

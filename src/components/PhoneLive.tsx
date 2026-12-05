@@ -25,9 +25,9 @@ export function PhoneLive() {
   const time = now ? now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "--:--:--";
 
   return (
-    <div className="relative mx-auto w-[290px] rounded-[2.8rem] border border-white/15 bg-[#05090f] p-3 shadow-[0_40px_120px_-20px_rgba(53,208,224,.35)]">
+    <div className="relative mx-auto w-[290px] rounded-[2.8rem] border border-navy/20 bg-[#05090f] p-3 shadow-[0_40px_120px_-20px_rgba(53,208,224,.35)]">
       <div className="absolute left-1/2 top-4 z-20 h-6 w-24 -translate-x-1/2 rounded-full bg-black" />
-      <div className="relative overflow-hidden rounded-[2.2rem] bg-ink pb-4 pt-12">
+      <div className="relative overflow-hidden rounded-[2.2rem] bg-navy pb-4 pt-12 text-white">
         <AnimatePresence mode="popLayout">
           <motion.div
             key={alert}
@@ -35,9 +35,9 @@ export function PhoneLive() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -60, opacity: 0 }}
             transition={{ type: "spring", bounce: 0.3, duration: 0.6 }}
-            className="absolute inset-x-3 top-2 z-10 rounded-2xl bg-white/95 px-3 py-2 text-ink shadow-lg"
+            className="absolute inset-x-3 top-2 z-10 rounded-2xl bg-white/95 px-3 py-2 text-navy shadow-lg"
           >
-            <p className="text-[0.65rem] font-semibold text-ink/50">Suncrest View · now</p>
+            <p className="text-[0.65rem] font-semibold text-navy/60">Suncrest View · now</p>
             <p className="text-sm font-semibold">{alerts[alert]}</p>
           </motion.div>
         </AnimatePresence>
@@ -55,10 +55,10 @@ export function PhoneLive() {
             </div>
           ))}
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 px-4 text-center text-[0.65rem] text-slate">
-          <span className="rounded-xl bg-white/5 py-2">Playback</span>
-          <span className="rounded-xl bg-signal py-2 font-semibold text-ink">Live</span>
-          <span className="rounded-xl bg-white/5 py-2">Talk</span>
+        <div className="mt-4 grid grid-cols-3 gap-2 px-4 text-center text-[0.65rem] text-white/80">
+          <span className="rounded-xl bg-white/10 py-2">Playback</span>
+          <span className="rounded-xl bg-signal py-2 font-semibold text-navy">Live</span>
+          <span className="rounded-xl bg-white/10 py-2">Talk</span>
         </div>
       </div>
     </div>

@@ -14,7 +14,7 @@ export function WhatsAppFab() {
       transition={{ delay: 1.6, type: "spring", stiffness: 260, damping: 18 }}
       className="group fixed bottom-5 right-5 z-50 flex items-center gap-3"
     >
-      <span className="pointer-events-none hidden translate-x-2 rounded-full bg-paper px-4 py-2 text-sm font-semibold text-ink opacity-0 shadow-xl transition group-hover:translate-x-0 group-hover:opacity-100 sm:block">
+      <span className="pointer-events-none hidden translate-x-2 rounded-full bg-warm px-4 py-2 text-sm font-semibold text-navy opacity-0 shadow-xl transition group-hover:translate-x-0 group-hover:opacity-100 sm:block">
         Chat on WhatsApp
       </span>
       <span className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25d366] shadow-[0_10px_30px_rgba(37,211,102,.4)]">

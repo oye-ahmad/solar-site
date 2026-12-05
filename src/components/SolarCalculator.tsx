@@ -49,11 +49,11 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   const msg = `Assalam o Alaikum. My monthly bill is about Rs ${bill.toLocaleString()}. Your calculator suggests a ${e.kw} kW ${kind} system. Can you send me a quote?`;
 
   return (
-    <div className={`grid overflow-hidden rounded-[2rem] border border-white/10 bg-dusk ${compact ? "" : "lg:grid-cols-[1fr_1.1fr]"}`}>
+    <div className={`grid overflow-hidden rounded-[2rem] border border-line bg-surface ${compact ? "" : "lg:grid-cols-[1fr_1.1fr]"}`}>
       <div className="p-6 sm:p-10">
         <label htmlFor="bill" className="font-display t-3 block">What is your average monthly electricity bill?</label>
         <div className="mt-6 flex items-baseline gap-2">
-          <span className="text-slate">Rs</span>
+          <span className="text-muted">Rs</span>
           <span className="font-display text-5xl font-bold tabular-nums sm:text-6xl">{bill.toLocaleString()}</span>
         </div>
         <input
@@ -67,13 +67,13 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
           className="range mt-6 w-full"
           style={{ ["--fill" as string]: `${fill}%` }}
         />
-        <div className="mt-2 flex justify-between text-xs text-slate">
+        <div className="mt-2 flex justify-between text-xs text-muted">
           <span>Rs 8,000</span>
           <span>Rs 250,000</span>
         </div>
 
         <fieldset className="mt-8">
-          <legend className="text-sm text-slate">System type</legend>
+          <legend className="text-sm text-muted">System type</legend>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {kinds.map((k) => (
               <button
@@ -82,41 +82,41 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                 onClick={() => setKind(k.id)}
                 aria-pressed={kind === k.id}
                 className={`rounded-2xl border px-3 py-3 text-sm font-semibold transition ${
-                  kind === k.id ? "border-sun bg-sun/10 text-sun" : "border-white/10 text-chalk/80 hover:border-white/30"
+                  kind === k.id ? "border-sun bg-sun/10 text-sun-deep" : "border-line text-fg/80 hover:border-fg/25"
                 }`}
               >
                 {k.label}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-sm text-slate">{kinds.find((k) => k.id === kind)?.note}</p>
+          <p className="mt-3 text-sm text-muted">{kinds.find((k) => k.id === kind)?.note}</p>
         </fieldset>
 
-        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/10 pt-8">
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-8">
           <div>
-            <dt className="text-sm text-slate">Recommended size</dt>
-            <dd className="font-display mt-1 text-3xl font-bold text-sun"><Num value={e.kw} suffix=" kW" /></dd>
+            <dt className="text-sm text-muted">Recommended size</dt>
+            <dd className="font-display mt-1 text-3xl font-bold text-sun-deep"><Num value={e.kw} suffix=" kW" /></dd>
           </div>
           <div>
-            <dt className="text-sm text-slate">You could save</dt>
-            <dd className="font-display mt-1 text-3xl font-bold"><Num value={Math.round(e.monthly / 100) * 100} prefix="Rs " /><span className="text-base font-normal text-slate"> /month</span></dd>
+            <dt className="text-sm text-muted">You could save</dt>
+            <dd className="font-display mt-1 text-3xl font-bold"><Num value={Math.round(e.monthly / 100) * 100} prefix="Rs " /><span className="text-base font-normal text-muted"> /month</span></dd>
           </div>
           <div>
-            <dt className="text-sm text-slate">Panels ({P.panelWatts} W)</dt>
+            <dt className="text-sm text-muted">Panels ({P.panelWatts} W)</dt>
             <dd className="font-display mt-1 text-2xl font-semibold"><Num value={e.panels} /></dd>
           </div>
           <div>
-            <dt className="text-sm text-slate">Pays for itself in</dt>
+            <dt className="text-sm text-muted">Pays for itself in</dt>
             <dd className="font-display mt-1 text-2xl font-semibold"><Num value={e.payback} decimals={1} suffix=" years" /></dd>
           </div>
           {!compact && (
             <>
               <div>
-                <dt className="text-sm text-slate">Estimated cost</dt>
+                <dt className="text-sm text-muted">Estimated cost</dt>
                 <dd className="font-display mt-1 text-2xl font-semibold"><Num value={Math.round(e.cost / 10000) * 10000} prefix="Rs " /></dd>
               </div>
               <div>
-                <dt className="text-sm text-slate">Roof space needed</dt>
+                <dt className="text-sm text-muted">Roof space needed</dt>
                 <dd className="font-display mt-1 text-2xl font-semibold"><Num value={e.roof} suffix=" sq ft" /></dd>
               </div>
             </>
@@ -124,22 +124,22 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
         </dl>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={waLink(msg)} target="_blank" rel="noreferrer" className="rounded-full bg-sun px-6 py-3.5 font-semibold text-ink transition hover:bg-[#ffc24f]">
+          <a href={waLink(msg)} target="_blank" rel="noreferrer" className="rounded-full bg-sun px-6 py-3.5 font-semibold text-navy transition hover:bg-[#ffc24f]">
             Send this estimate on WhatsApp
           </a>
           {compact && (
-            <Link href="/solar#calculator" className="rounded-full border border-white/20 px-6 py-3.5 font-semibold hover:border-white/40">
+            <Link href="/solar#calculator" className="rounded-full border border-fg/25 px-6 py-3.5 font-semibold hover:border-fg/25">
               Open the full calculator
             </Link>
           )}
         </div>
-        <p className="mt-4 text-xs text-slate">A rough estimate based on Rs {P.tariffPerUnit}/unit and typical Punjab sunshine. Your exact quote comes after a free site survey.</p>
+        <p className="mt-4 text-xs text-muted">A rough estimate based on Rs {P.tariffPerUnit}/unit and typical local sunshine. Your exact quote comes after a free site survey.</p>
       </div>
 
       {!compact && (
         <div className="relative min-h-[380px] bg-[linear-gradient(180deg,#2e5d8f_0%,#6b8fb5_55%,#f2b463_100%)]">
           <HouseScene night={0} panels={e.panels} spin={false} parallax />
-          <div className="pointer-events-none absolute left-5 top-5 rounded-full bg-ink/70 px-4 py-2 text-sm backdrop-blur">
+          <div className="pointer-events-none absolute left-5 top-5 rounded-full bg-surface/80 px-4 py-2 text-sm backdrop-blur">
             {e.panels} panels on your roof{e.panels > 35 ? " (showing 35)" : ""}
           </div>
         </div>

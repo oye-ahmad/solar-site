@@ -38,29 +38,30 @@ export type Project = {
   spec: string;
   photo: string;
   year: number;
+  latest?: boolean;
 };
 
 export const projects: Project[] = [
-  { title: "10 kW hybrid home system", place: "DHA Phase 6, Lahore", kind: "Solar", spec: "18 panels · 10 kW hybrid inverter · 10 kWh battery", photo: photos.solarMetalRoof, year: 2026 },
+  { title: "Nova City School cameras", place: "Basti, Wah Cantt", kind: "CCTV", spec: "Classrooms, corridors and gates · IP night-vision cameras · NVR with phone viewing", photo: photos.camDome, year: 2026, latest: true },
+  { title: "10 kW hybrid home system", place: "New City, Wah Cantt", kind: "Solar", spec: "18 panels · 10 kW hybrid inverter · 10 kWh battery", photo: photos.solarMetalRoof, year: 2026 },
   { title: "Family home, 8 cameras", place: "Bahria Town, Rawalpindi", kind: "CCTV", spec: "4 MP colour night vision · NVR · phone viewing", photo: photos.houseModern, year: 2026 },
-  { title: "Textile unit rooftop", place: "Faisalabad", kind: "Solar", spec: "120 kW on-grid · 206 panels", photo: photos.solarAerial, year: 2025 },
+  { title: "Factory rooftop", place: "Hattar Industrial Estate", kind: "Solar", spec: "120 kW on-grid · 206 panels", photo: photos.solarAerial, year: 2025 },
   { title: "Office fibre and Wi‑Fi", place: "Blue Area, Islamabad", kind: "Networking", spec: "Fibre backbone · 14 access points · rack setup", photo: photos.rack, year: 2025 },
-  { title: "Retail chain, 5 branches", place: "Lahore", kind: "CCTV", spec: "46 cameras · central monitoring room", photo: photos.controlRoom, year: 2025 },
-  { title: "Farmhouse off-grid system", place: "Bedian Road, Lahore", kind: "Solar", spec: "15 kW off-grid · 20 kWh battery bank", photo: photos.solarField, year: 2025 },
-  { title: "School campus security", place: "Gujranwala", kind: "CCTV", spec: "32 cameras · PTZ at gates · 30-day recording", photo: photos.camPtz, year: 2024 },
-  { title: "Clinic network refit", place: "Johar Town, Lahore", kind: "Networking", spec: "Structured cabling · firewall · guest Wi‑Fi", photo: photos.rackGreen, year: 2024 },
-  { title: "Bungalow 6 kW system", place: "Model Town, Lahore", kind: "Solar", spec: "11 panels · hybrid inverter · net billing", photo: photos.solarTileRoof, year: 2024 },
-  { title: "Warehouse perimeter", place: "Sundar Industrial Estate", kind: "CCTV", spec: "Bullet cameras · 120 m perimeter · alarm", photo: photos.camBullet, year: 2024 },
-  { title: "Apartment block rooftop", place: "Gulberg, Lahore", kind: "Solar", spec: "40 kW shared system · 70 panels", photo: photos.solarCloseup, year: 2023 },
-  { title: "Smart home package", place: "Sialkot Cantt", kind: "Networking", spec: "Mesh Wi‑Fi · video door phone · smart locks", photo: photos.smartHome, year: 2023 },
+  { title: "Shops on GT Road", place: "Taxila", kind: "CCTV", spec: "22 cameras · central monitoring screen", photo: photos.controlRoom, year: 2025 },
+  { title: "Farmhouse off-grid system", place: "Attock", kind: "Solar", spec: "15 kW off-grid · 20 kWh battery bank", photo: photos.solarField, year: 2025 },
+  { title: "College gate security", place: "Hasan Abdal", kind: "CCTV", spec: "PTZ at the main gate · 30-day recording", photo: photos.camPtz, year: 2024 },
+  { title: "Clinic network refit", place: "Saddar, Rawalpindi", kind: "Networking", spec: "Structured cabling · firewall · guest Wi‑Fi", photo: photos.rackGreen, year: 2024 },
+  { title: "Bungalow 6 kW system", place: "DHA Phase 2, Islamabad", kind: "Solar", spec: "11 panels · hybrid inverter · net billing", photo: photos.solarTileRoof, year: 2024 },
+  { title: "Warehouse perimeter", place: "Wah Cantt", kind: "CCTV", spec: "Bullet cameras · 120 m perimeter · alarm", photo: photos.camBullet, year: 2024 },
+  { title: "Smart home package", place: "Gulberg Greens, Islamabad", kind: "Networking", spec: "Mesh Wi‑Fi · video door phone · smart locks", photo: photos.smartHome, year: 2023 },
 ];
 
 export const testimonials = [
   {
     quote:
-      "Our bill went from 48,000 to under 9,000 in the first summer. They handled the paperwork with LESCO too, we didn't have to run around.",
+      "Our bill went from 48,000 to under 9,000 in the first summer. They handled the paperwork with IESCO too, we didn't have to run around.",
     name: "Ahmed R.",
-    place: "DHA, Lahore",
+    place: "New City, Wah Cantt",
     service: "10 kW hybrid solar",
   },
   {
@@ -74,7 +75,7 @@ export const testimonials = [
     quote:
       "They did solar and the CCTV in one visit, so the cameras keep recording during loadshedding. One team, one invoice.",
     name: "Bilal M.",
-    place: "Faisalabad",
+    place: "Attock",
     service: "Solar + CCTV",
   },
 ];
@@ -110,3 +111,11 @@ export const brands = {
   solar: ["Longi", "Jinko", "Canadian Solar", "Huawei", "Growatt", "Inverex", "Knox", "Pylontech"],
   security: ["Hikvision", "Dahua", "Uniview", "TP‑Link", "Ubiquiti", "MikroTik", "Ezviz", "Cisco"],
 };
+
+// Bilingual cards shown on the home page
+export const urduCards = [
+  { ur: "بجلی کا بل کم کریں", en: "Cut your electricity bill", body: "Hybrid solar sized to your home, so you use your own sunshine first." },
+  { ur: "لوڈشیڈنگ سے نجات", en: "No more loadshedding worries", body: "Batteries keep fans, lights and Wi‑Fi running when the grid goes off." },
+  { ur: "گھر کی حفاظت، ہر وقت", en: "Your home, watched day and night", body: "Colour night-vision cameras you can check from your phone anywhere." },
+  { ur: "مفت سروے، صاف قیمت", en: "Free survey, honest price", body: "An engineer visits, plans the job and gives one written price." },
+];
