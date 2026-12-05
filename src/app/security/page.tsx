@@ -41,7 +41,7 @@ export default function SecurityPage() {
           {services.map((s, i) => (
             <Reveal key={s.t} delay={(i % 3) * 0.08}>
               <s.icon className="h-8 w-8 text-signal" strokeWidth={1.6} />
-              <h3 className="font-display h-3 mt-5 font-semibold">{s.t}</h3>
+              <h3 className="font-display t-3 mt-5 font-semibold">{s.t}</h3>
               <p className="mt-2 text-slate">{s.d}</p>
             </Reveal>
           ))}
@@ -56,7 +56,7 @@ export default function SecurityPage() {
       <section className="relative overflow-hidden border-y border-white/8 bg-dusk/60 py-24 sm:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-2">
           <div>
-            <h2 className="font-display h-1 font-bold text-balance">Your gate, your shop, your parents' home. On your phone.</h2>
+            <h2 className="font-display t-1 font-bold text-balance">Your gate, your shop, your parents' home. On your phone.</h2>
             <p className="measure mt-5 text-lg text-slate">
               Live view and playback from Lahore, Dubai or London. Get an alert when someone is at the gate, talk through the camera, and save clips to share with the police if you ever need to.
             </p>

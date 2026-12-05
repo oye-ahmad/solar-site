@@ -29,7 +29,7 @@ export default function AboutPage() {
 
       <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2">
         <div>
-          <h2 className="font-display h-1 font-bold">Why we do both</h2>
+          <h2 className="font-display t-1 font-bold">Why we do both</h2>
           <div className="measure mt-6 space-y-5 text-lg text-slate">
             <p>Our customers kept asking the same thing: the cameras go dark during loadshedding, can you help? So we learned solar, and then we learned to do it properly.</p>
             <p>Doing both means one survey, one team and one point of contact. Your recorder sits on solar backup, your Wi‑Fi reaches the inverter, and nothing is left for someone else to finish.</p>
@@ -53,7 +53,7 @@ export default function AboutPage() {
             {values.map((v, i) => (
               <Reveal key={v.t} delay={i * 0.08}>
                 <div className="h-1 w-10 rounded-full bg-sun" />
-                <h3 className="font-display h-3 mt-5 font-semibold">{v.t}</h3>
+                <h3 className="font-display t-3 mt-5 font-semibold">{v.t}</h3>
                 <p className="mt-2 text-slate">{v.d}</p>
               </Reveal>
             ))}

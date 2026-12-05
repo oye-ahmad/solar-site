@@ -72,7 +72,7 @@ export default function SolarPage() {
                 </div>
                 <div>
                   <p className="text-sun">{s.who}</p>
-                  <h3 className="font-display h-1 mt-2 font-bold">{s.name}</h3>
+                  <h3 className="font-display t-1 mt-2 font-bold">{s.name}</h3>
                   <p className="measure mt-5 text-lg text-slate">{s.body}</p>
                   <ul className="mt-7 space-y-3">
                     {s.points.map((p) => (
@@ -123,7 +123,7 @@ export default function SolarPage() {
           <Image src={img(photos.solarWiring, 1200)} alt="Installer wiring a solar panel" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div>
-          <h2 className="font-display h-1 font-bold">Everything in the price, done properly</h2>
+          <h2 className="font-display t-1 font-bold">Everything in the price, done properly</h2>
           <p className="measure mt-5 text-lg text-slate">Cheap installs cut corners on structure, earthing and cables. Those are the parts that keep your system safe for 25 years, so we never skip them.</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {included.map((x) => (
@@ -136,7 +136,7 @@ export default function SolarPage() {
       <BrandStrip which="solar" />
 
       <section className="mx-auto max-w-4xl px-5 py-24 sm:px-8 sm:py-32">
-        <h2 className="font-display h-1 font-bold">Solar questions</h2>
+        <h2 className="font-display t-1 font-bold">Solar questions</h2>
         <div className="mt-10"><Faq items={faqs.filter((_, i) => i !== 2)} /></div>
       </section>
 

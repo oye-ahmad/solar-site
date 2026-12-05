@@ -51,7 +51,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`grid overflow-hidden rounded-[2rem] border border-white/10 bg-dusk ${compact ? "" : "lg:grid-cols-[1fr_1.1fr]"}`}>
       <div className="p-6 sm:p-10">
-        <label htmlFor="bill" className="font-display h-3 block">What is your average monthly electricity bill?</label>
+        <label htmlFor="bill" className="font-display t-3 block">What is your average monthly electricity bill?</label>
         <div className="mt-6 flex items-baseline gap-2">
           <span className="text-slate">Rs</span>
           <span className="font-display text-5xl font-bold tabular-nums sm:text-6xl">{bill.toLocaleString()}</span>

@@ -40,9 +40,9 @@ body {
 
 /* Headline sizes on a 1.333 modular scale */
 .h-hero { font-size: clamp(2.6rem, 5.4vw, 5.1rem); line-height: 0.98; }
-.h-1 { font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: 1.02; }
-.h-2 { font-size: clamp(1.75rem, 3vw, 2.6rem); line-height: 1.08; }
-.h-3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.2; }
+.t-1 { font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: 1.02; }
+.t-2 { font-size: clamp(1.75rem, 3vw, 2.6rem); line-height: 1.08; }
+.t-3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.2; }
 
 .measure { max-width: 62ch; }
 

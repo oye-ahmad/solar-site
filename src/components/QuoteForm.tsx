@@ -41,7 +41,7 @@ export function QuoteForm() {
         {sent ? (
           <motion.div key="done" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="py-10 text-center">
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sun text-3xl text-ink">✓</div>
-            <h3 className="font-display h-2 mt-6 font-bold">Request ready in WhatsApp</h3>
+            <h3 className="font-display t-2 mt-6 font-bold">Request ready in WhatsApp</h3>
             <p className="mx-auto mt-3 max-w-sm text-slate">Press send in WhatsApp and we'll reply within working hours. If WhatsApp didn't open, call us on {site.phone}.</p>
             <button onClick={() => setSent(false)} className="mt-8 rounded-full border border-white/20 px-5 py-3 font-semibold hover:border-white/40">Start a new request</button>
           </motion.div>

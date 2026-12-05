@@ -48,7 +48,7 @@ export function Hero() {
       {/* readability scrim on the text side */}
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,27,45,.88)_0%,rgba(15,27,45,.55)_38%,rgba(15,27,45,0)_65%)] max-lg:bg-[linear-gradient(180deg,rgba(15,27,45,.85)_0%,rgba(15,27,45,.35)_55%,rgba(15,27,45,.1)_100%)]" />
 
-      <div className="absolute inset-0 -z-10 max-lg:top-[34%] lg:left-[34%] [mask-image:linear-gradient(90deg,transparent_0%,#000_18%)] max-lg:[mask-image:linear-gradient(180deg,transparent_0%,#000_18%)]">
+      <div className="absolute inset-0 -z-10 max-lg:top-[52%] lg:left-[34%] [mask-image:linear-gradient(90deg,transparent_0%,#000_18%)] max-lg:[mask-image:linear-gradient(180deg,transparent_0%,#000_18%)]">
         <HouseScene night={night ? 1 : 0} panels={15} />
       </div>
 

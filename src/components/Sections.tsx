@@ -9,7 +9,7 @@ import { Faq } from "./Faq";
 export function SectionHead({ title, body, align = "left" }: { title: string; body?: string; align?: "left" | "center" }) {
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <h2 className="font-display h-1 font-bold text-balance">{title}</h2>
+      <h2 className="font-display t-1 font-bold text-balance">{title}</h2>
       {body && <p className={`mt-5 text-lg text-slate ${align === "center" ? "mx-auto" : ""} measure`}>{body}</p>}
     </div>
   );
@@ -66,7 +66,7 @@ export function Testimonials() {
   return (
     <section className="bg-paper py-24 text-ink sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <h2 className="font-display h-1 max-w-3xl font-bold text-balance">What families and business owners tell us afterwards</h2>
+        <h2 className="font-display t-1 max-w-3xl font-bold text-balance">What families and business owners tell us afterwards</h2>
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.1}>
@@ -92,7 +92,7 @@ export function FaqSection() {
   return (
     <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1.4fr]">
       <div>
-        <h2 className="font-display h-1 font-bold">Questions we hear every week</h2>
+        <h2 className="font-display t-1 font-bold">Questions we hear every week</h2>
         <p className="measure mt-5 text-lg text-slate">
           Still unsure? Send us a photo of your bill and your roof on WhatsApp and we will reply with a rough plan.
         </p>
@@ -116,7 +116,7 @@ export function CtaBand() {
           <circle cx="50" cy="50" r="18" fill="#0f1b2d" />
         </svg>
         <div className="relative max-w-2xl">
-          <h2 className="font-display h-1 font-extrabold text-balance">Book a free survey. We will come to you.</h2>
+          <h2 className="font-display t-1 font-extrabold text-balance">Book a free survey. We will come to you.</h2>
           <p className="mt-5 text-lg text-ink/75">
             An engineer visits, checks your roof, your load and your boundary, and gives you a written plan and price. No charge, no pressure.
           </p>

@@ -82,6 +82,9 @@ export function CoveragePlanner() {
               <stop offset="0" stopColor="#35d0e0" stopOpacity=".55" />
               <stop offset="1" stopColor="#35d0e0" stopOpacity=".08" />
             </radialGradient>
+            <clipPath id="plotClip">
+              <rect x={PLOT.x} y={PLOT.y} width={PLOT.w} height={PLOT.h} />
+            </clipPath>
             <pattern id="grass" width="12" height="12" patternUnits="userSpaceOnUse">
               <rect width="12" height="12" fill="#13233a" />
               <circle cx="3" cy="3" r=".8" fill="#1d3352" />
@@ -97,17 +100,18 @@ export function CoveragePlanner() {
           {/* driveway */}
           <rect x="370" y="280" width="110" height="120" fill="#1a2b45" />
           {/* coverage */}
+          <g clipPath="url(#plotClip)">
           {active.map((c) => (
             <motion.path
               key={c.id}
               d={wedge(c)}
               fill="url(#cone)"
-              initial={{ opacity: 0, scale: 0.4 }}
-              animate={{ opacity: 1, scale: 1 }}
-              style={{ transformOrigin: `${c.x}px ${c.y}px`, transformBox: "view-box" }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45 }}
             />
           ))}
+          </g>
           {/* house */}
           <rect x={HOUSE.x} y={HOUSE.y} width={HOUSE.w} height={HOUSE.h} rx="4" fill="#eef1f5" />
           <text x={HOUSE.x + HOUSE.w / 2} y={HOUSE.y + HOUSE.h / 2 + 6} textAnchor="middle" fill="#0f1b2d" fontSize="18" fontWeight="700">House</text>

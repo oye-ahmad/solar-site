@@ -34,9 +34,9 @@ const C = {
 // Panel slots: upper roof first, then the lower terrace.
 function panelSlots() {
   const slots: [number, number, number][] = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) slots.push([-2.0 + c * 1.0, 6.95, -1.75 + r * 1.4]);
-  for (let r = 0; r < 2; r++) for (let c = 0; c < 7; c++) slots.push([-3.0 + c * 1.0, 3.95, 2.0 + r * 1.35]);
-  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) slots.push([-3.0 + c * 1.0, 3.95, -2.6 + r * 1.3]);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) slots.push([-2.0 + c * 1.0, 6.8, -1.75 + r * 1.4]);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 7; c++) slots.push([-3.0 + c * 1.0, 3.8, 2.0 + r * 1.35]);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) slots.push([-3.0 + c * 1.0, 3.8, -2.6 + r * 1.3]);
   return slots;
 }
 export const MAX_PANELS = panelSlots().length;
@@ -69,6 +69,8 @@ function Panel({ position, index }: { position: [number, number, number]; index:
     const e = 1 - Math.pow(1 - t, 3);
     ref.current.scale.setScalar(Math.max(e, 0.0001));
     ref.current.position.y = position[1] + (1 - e) * 1.2;
+    ref.current.position.x = position[0];
+    ref.current.position.z = position[2];
   });
   return (
     <group ref={ref} position={position} rotation={[-0.5, 0, 0]}>
@@ -78,12 +80,12 @@ function Panel({ position, index }: { position: [number, number, number]; index:
       </mesh>
       <mesh position={[0, 0.025, 0]}>
         <boxGeometry args={[0.86, 0.01, 1.19]} />
-        <meshStandardMaterial color={C.panel} map={getCellTexture()} metalness={0.55} roughness={0.22} />
+        <meshStandardMaterial color={C.panel} map={getCellTexture()} emissiveMap={getCellTexture()} emissive="#ffffff" emissiveIntensity={0.3} metalness={0.25} roughness={0.35} />
       </mesh>
-      {/* rear leg */}
-      <mesh position={[0, -0.3, -0.45]} rotation={[0.5, 0, 0]}>
-        <boxGeometry args={[0.05, 0.75, 0.05]} />
-        <meshStandardMaterial color={C.frame} metalness={0.6} />
+      {/* mounting rail */}
+      <mesh position={[0, -0.08, -0.35]}>
+        <boxGeometry args={[0.95, 0.12, 0.06]} />
+        <meshStandardMaterial color="#9aa1aa" metalness={0.6} roughness={0.4} />
       </mesh>
     </group>
   );
@@ -393,7 +395,7 @@ export default function HouseScene({ night, panels = 15, spin = true, parallax =
       className={className}
       shadows
       dpr={[1, 1.75]}
-      camera={{ position: [17, 14, 19], fov: 30, near: 0.1, far: 200 }}
+      camera={{ position: [21, 15, 23], fov: 30, near: 0.1, far: 200 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ camera }) => camera.lookAt(0, 1.2, 0)}
     >

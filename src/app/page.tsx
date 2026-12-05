@@ -51,7 +51,7 @@ export default function Home() {
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-7 sm:p-10">
                   <div className={`mb-5 h-1.5 w-14 rounded-full ${t.accent}`} />
-                  <h3 className="font-display h-2 font-bold">{t.title}</h3>
+                  <h3 className="font-display t-2 font-bold">{t.title}</h3>
                   <ul className="mt-5 grid gap-2 text-chalk/80 sm:grid-cols-2">
                     {t.items.map((x) => (
                       <li key={x} className="flex gap-2"><span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${t.accent}`} />{x}</li>
@@ -89,7 +89,7 @@ export default function Home() {
               <Reveal key={s.t} delay={i * 0.12}>
                 <div role="listitem" className="relative">
                   <span className="relative grid h-12 w-12 place-items-center rounded-full border border-white/15 bg-ink font-display text-lg font-bold text-sun">{i + 1}</span>
-                  <h3 className="font-display h-3 mt-6 font-semibold">{s.t}</h3>
+                  <h3 className="font-display t-3 mt-6 font-semibold">{s.t}</h3>
                   <p className="mt-2 text-slate">{s.d}</p>
                 </div>
               </Reveal>
