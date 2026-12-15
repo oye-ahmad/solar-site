@@ -35,7 +35,7 @@ export const site = {
   stats: {
     solarKw: 4800,
     cameras: 9200,
-    projects: 1350,
+    projects: 4000,
   },
 };
 

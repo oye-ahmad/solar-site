@@ -36,7 +36,7 @@ export default function AboutPage() {
           </div>
           <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-line pt-8">
             <div><dt className="text-sm text-muted">Years</dt><dd className="font-display text-4xl font-bold text-sun-deep">{years}</dd></div>
-            <div><dt className="text-sm text-muted">Projects</dt><dd className="font-display text-4xl font-bold">{site.stats.projects.toLocaleString()}</dd></div>
+            <div><dt className="text-sm text-muted">Projects</dt><dd className="font-display text-4xl font-bold">{site.stats.projects.toLocaleString()}+</dd></div>
             <div><dt className="text-sm text-muted">Cities</dt><dd className="font-display text-4xl font-bold text-teal-deep">{site.serviceAreas.length}</dd></div>
           </dl>
         </div>
