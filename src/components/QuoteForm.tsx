@@ -3,7 +3,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { site, waLink } from "@/lib/site";
 
-const services = ["Solar system", "CCTV cameras", "Wi‑Fi / networking", "Solar + CCTV", "Repair or maintenance"];
+const services = ["Solar system", "CCTV cameras", "Electric fencing", "Networking / IT products", "PABX & automation", "Solar + CCTV", "Repair or maintenance"];
 
 export function QuoteForm() {
   const [service, setService] = useState(services[0]);
@@ -60,7 +60,7 @@ export function QuoteForm() {
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm text-muted">Your name<input name="name" autoComplete="name" className={field} placeholder="Ali Khan" /></label>
               <label className="grid gap-2 text-sm text-muted">Phone or WhatsApp<input name="phone" type="tel" autoComplete="tel" className={field} placeholder="0300 1234567" /></label>
-              <label className="grid gap-2 text-sm text-muted">City and area<input name="city" className={field} placeholder="New City, Wah Cantt" /></label>
+              <label className="grid gap-2 text-sm text-muted">City and area<input name="city" className={field} placeholder="Main Bahtar Road, Jhang Bahtar" /></label>
               <label className="grid gap-2 text-sm text-muted">Monthly bill (optional)<input name="bill" inputMode="numeric" className={field} placeholder="35,000" /></label>
             </div>
             <label className="grid gap-2 text-sm text-muted">Anything else we should know?<textarea name="details" rows={4} className={field} placeholder="Roof type, number of ACs, how many cameras you think you need…" /></label>

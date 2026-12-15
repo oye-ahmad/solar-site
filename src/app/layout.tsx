@@ -7,10 +7,10 @@ import { ScrollProgress } from "@/components/Motion";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { default: `${site.fullName} | Solar, CCTV & Networking in ${site.city}`, template: `%s | ${site.fullName}` },
+  title: { default: `${site.fullName} | Solar, CCTV, Electric Fencing & IT in ${site.city}`, template: `%s | ${site.fullName}` },
   description: site.description,
   openGraph: { title: site.fullName, description: site.description, type: "website", locale: "en_PK" },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.png", apple: "/icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#f4f8fb" };

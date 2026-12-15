@@ -15,7 +15,7 @@ const values = [
 ];
 
 const team = [
-  { n: site.founder, r: "Founder & lead engineer" },
+  { n: site.founder, r: site.founderRole },
   { n: "Team Member", r: "Head of solar installations" },
   { n: "Team Member", r: "Security & networking lead" },
   { n: "Team Member", r: "Customer care" },
@@ -25,7 +25,7 @@ export default function AboutPage() {
   const years = new Date().getFullYear() - site.founded;
   return (
     <>
-      <PageHero photo={photos.solarTeam} title={`Engineers from ${site.city}, fixing power and peace of mind.`} ur="بھروسے کا نام، معیار کی پہچان" body={`${site.founder} started the company in ${site.founded} in New City, Wah Cantt, wiring CCTV for neighbours' shops. Today our team installs solar and security across Wah Cantt, Islamabad, Rawalpindi and Attock.`} />
+      <PageHero photo={photos.solarTeam} title={`Engineers from ${site.city}, fixing power and peace of mind.`} ur="بھروسے کا نام، معیار کی پہچان" body={`${site.founder} started the company in ${site.founded} in ${site.city}, wiring CCTV for neighbours' shops. Today our team installs solar, CCTV, electric fencing, networking and PABX across Jhang Bahtar, Attock, Fateh Jang, Wah Cantt and Rawalpindi.`} />
 
       <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2">
         <div>
@@ -62,7 +62,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHead title="The people you'll meet" body={`Led by our founder, ${site.founder}. Team photos coming soon.`} />
+        <SectionHead title="The people you'll meet" body={`Led by ${site.founder}, our ${site.founderRole}. Team photos coming soon.`} />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((m, i) => (
             <div key={i} className="card-lift rounded-[1.75rem] border border-line bg-surface p-6">

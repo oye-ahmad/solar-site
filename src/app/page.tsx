@@ -19,10 +19,10 @@ const trades = [
   },
   {
     href: "/security",
-    title: "CCTV & networking",
+    title: "CCTV, fencing & IT",
     photo: photos.camSky,
     accent: "bg-signal",
-    items: ["Colour night-vision IP cameras", "Live view on your phone, anywhere", "Wi‑Fi that reaches every room", "Fibre, racks and office cabling"],
+    items: ["Colour night-vision IP cameras", "Electric fencing for homes and farms", "Networking and IT products", "PABX, intercom and automation"],
   },
 ];
 
@@ -73,7 +73,7 @@ export default function Home() {
       <section className="bg-mint py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="font-display t-1 max-w-2xl font-bold text-fg"><WordsReveal text="Why families in Wah Cantt choose us" /></h2>
+            <h2 className="font-display t-1 max-w-2xl font-bold text-fg"><WordsReveal text="Why families in Jhang Bahtar choose us" /></h2>
             <p lang="ur" className="urdu text-2xl text-teal-deep">آپ کا اعتماد، ہماری ذمہ داری</p>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

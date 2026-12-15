@@ -40,7 +40,7 @@ export function FeaturedProjects() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHead title="Recent work near you" body="Schools, rooftops, gates and offices across Wah Cantt, Islamabad, Rawalpindi and Attock." />
+        <SectionHead title="Recent work near you" body="Schools, rooftops, gates and offices across Jhang Bahtar, Attock, Fateh Jang, Wah Cantt and Rawalpindi." />
         <Link href="/projects" className="rounded-full border border-line bg-white px-5 py-3 font-semibold text-fg shadow-sm transition hover:-translate-y-0.5">All projects</Link>
       </div>
       <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">

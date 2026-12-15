@@ -7,7 +7,7 @@ const Github = ({ className }: { className?: string }) => (
   </svg>
 );
 import { Logo } from "./Logo";
-import { developer, nav, site, waLink } from "@/lib/site";
+import { developer, site, waLink } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -21,8 +21,8 @@ export function Footer() {
         <div>
           <h3 className="font-display text-lg text-sun">Services</h3>
           <ul className="mt-4 space-y-2.5 text-white/85">
-            {nav.map((n) => (
-              <li key={n.href}><Link className="hover:text-sun" href={n.href}>{n.label}</Link></li>
+            {site.services.map((s) => (
+              <li key={s}><Link className="hover:text-sun" href={s.startsWith("Solar") ? "/solar" : "/security"}>{s}</Link></li>
             ))}
             <li><Link className="hover:text-sun" href="/contact">Book a survey</Link></li>
           </ul>
@@ -38,7 +38,8 @@ export function Footer() {
           <h3 className="font-display text-lg text-sun">Talk to us</h3>
           <ul className="mt-4 space-y-2.5 text-white/85">
             <li><a className="font-semibold text-white hover:text-sun" href={site.phoneHref}>{site.phone}</a></li>
-            <li><a className="hover:text-sun" href={waLink()} target="_blank" rel="noreferrer">WhatsApp us on the same number</a></li>
+            <li><a className="font-semibold text-white hover:text-sun" href={site.phone2Href}>{site.phone2}</a></li>
+            <li><a className="hover:text-sun" href={waLink()} target="_blank" rel="noreferrer">WhatsApp us on {site.phone2}</a></li>
             <li><a className="hover:text-sun" href={`mailto:${site.email}`}>{site.email}</a></li>
             <li>{site.address}</li>
             <li>{site.hours}</li>
@@ -47,7 +48,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 text-sm text-white/80 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <p>© {new Date().getFullYear()} {site.fullName}. Founded by {site.founder}.</p>
+          <p>© {new Date().getFullYear()} {site.fullName}. {site.founder}, {site.founderRole}.</p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>Website by <span className="font-semibold text-white">{developer.name}</span></span>
             <a href={developer.phoneHref} className="inline-flex items-center gap-1.5 hover:text-sun"><Phone className="h-3.5 w-3.5" />{developer.phone}</a>

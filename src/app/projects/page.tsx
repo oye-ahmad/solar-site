@@ -3,7 +3,7 @@ import { CtaBand, PageHero } from "@/components/Sections";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { photos } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Projects", description: "Solar, CCTV and networking projects across Wah Cantt, Islamabad, Rawalpindi and Attock." };
+export const metadata: Metadata = { title: "Projects", description: "Solar, CCTV and networking projects across Jhang Bahtar, Attock, Fateh Jang, Wah Cantt and Rawalpindi." };
 
 export default function ProjectsPage() {
   return (

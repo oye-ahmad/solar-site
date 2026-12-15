@@ -37,7 +37,7 @@ export function PhoneLive() {
             transition={{ type: "spring", bounce: 0.3, duration: 0.6 }}
             className="absolute inset-x-3 top-2 z-10 rounded-2xl bg-white/95 px-3 py-2 text-navy shadow-lg"
           >
-            <p className="text-[0.65rem] font-semibold text-navy/60">Suncrest View · now</p>
+            <p className="text-[0.65rem] font-semibold text-navy/60">Skyhawk View · now</p>
             <p className="text-sm font-semibold">{alerts[alert]}</p>
           </motion.div>
         </AnimatePresence>

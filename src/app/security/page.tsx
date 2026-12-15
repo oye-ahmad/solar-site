@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { Camera, Cable, DoorOpen, Siren, Wifi, Wrench, Check } from "lucide-react";
+import { Camera, Cable, DoorOpen, Siren, Wifi, Wrench, Check, Zap, PhoneCall } from "lucide-react";
 import { CoveragePlanner } from "@/components/CoveragePlanner";
 import { PhoneLive } from "@/components/PhoneLive";
 import { BrandStrip, CtaBand, PageHero, SectionHead } from "@/components/Sections";
@@ -9,13 +9,16 @@ import { ParallaxImage, WordsReveal } from "@/components/Motion";
 import { photos } from "@/lib/data";
 import { img, waLink } from "@/lib/site";
 
-export const metadata: Metadata = { title: "CCTV & networking", description: "CCTV cameras, Wi‑Fi, fibre and access control for homes, shops and offices." };
+export const metadata: Metadata = { title: "CCTV, fencing & networking", description: "CCTV cameras, electric fencing, networking, IT products, PABX and automation for homes, shops, farms and offices." };
 
 const services = [
   { icon: Camera, t: "CCTV cameras", d: "4 MP and 8 MP IP cameras with colour night vision, two-way audio and person detection." },
+  { icon: Zap, t: "Electric fencing", d: "Energised perimeter fencing for houses, farms and factories, with alarm, battery backup and safety signage." },
+  { icon: PhoneCall, t: "PABX & automation", d: "PABX and intercom systems for offices and homes, plus gate automation and smart controls." },
   { icon: Wifi, t: "Wi‑Fi for every room", d: "Mesh and ceiling access points so the signal reaches the top floor, the lawn and the garage." },
   { icon: Cable, t: "Fibre and cabling", d: "Structured Cat6 and fibre runs, neat racks and labelled patch panels for offices and shops." },
-  { icon: DoorOpen, t: "Access control", d: "Video door phones, fingerprint and card locks, and gate automation." },
+  { icon: DoorOpen, t: "Access control", d: "Video door phones, fingerprint and card locks for homes and offices." },
+  { icon: Cable, t: "IT products", d: "Routers, switches, cables, hard drives and accessories, supplied and set up by our team." },
   { icon: Siren, t: "Alarms", d: "Door, window and motion sensors with sirens and phone alerts when you are away." },
   { icon: Wrench, t: "Maintenance plans", d: "Yearly checks, lens cleaning, hard-drive health and quick repairs for businesses." },
 ];
@@ -34,11 +37,11 @@ export default function SecurityPage() {
         photo={photos.camPtz}
         title="See every corner of home, from anywhere."
         ur="آپ کا گھر، آپ کی نظر میں"
-        body="Cameras, Wi‑Fi and access control installed neatly, explained properly and backed up by a team that picks up the phone."
+        body="Cameras, electric fencing, Wi‑Fi, PABX and access control installed neatly, explained properly and backed up by a team that picks up the phone."
       />
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHead title="Security and networking, under one roof" />
+        <SectionHead title="Security, fencing and IT, under one roof" />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.t} delay={(i % 3) * 0.08}>
@@ -62,7 +65,7 @@ export default function SecurityPage() {
           <div>
             <h2 className="font-display t-1 font-bold text-balance text-fg"><WordsReveal text="Your gate, your shop, your parents' home. On your phone." /></h2>
             <p className="measure mt-5 text-lg text-muted">
-              Live view and playback from Wah Cantt, Dubai or London. Get an alert when someone is at the gate, talk through the camera, and save clips to share with the police if you ever need to.
+              Live view and playback from Jhang Bahtar, Dubai or London. Get an alert when someone is at the gate, talk through the camera, and save clips to share with the police if you ever need to.
             </p>
             <ul className="mt-8 space-y-3">
               {["Works on mobile data and Wi‑Fi", "Up to 30 days of recording", "Keeps recording through loadshedding with UPS or solar"].map((x) => (

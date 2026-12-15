@@ -4,24 +4,29 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: "Suncrest",
-  fullName: "Suncrest Energy & Security",
-  tagline: "Solar power by day. Security by night.",
+  name: "Skyhawk Vision",
+  fullName: "The Skyhawk Vision",
+  tagline: "IT & Solar Solutions Provider",
   description:
-    "Solar systems, CCTV and networking for homes, shops and offices. Designed, installed and looked after by one team.",
-  city: "Wah Cantt",
-  serviceAreas: ["Wah Cantt", "Islamabad", "Rawalpindi", "Attock", "Taxila", "Hasan Abdal"],
-  address: "New City, Wah Cantt",
-  phone: "+92 301 9037301",
-  phoneHref: "tel:+923019037301",
+    "Solar systems, CCTV cameras, electric fencing, networking and PABX for homes, shops, farms and offices. Designed, installed and looked after by one team.",
+  city: "Jhang Bahtar",
+  serviceAreas: ["Jhang Bahtar", "Attock", "Fateh Jang", "Wah Cantt", "Taxila", "Rawalpindi", "Islamabad"],
+  address:
+    "Office #04, Opposite Bahtar Police Station & Allied Bank, Near Sadaqat Autos & Spare Parts, Main Bahtar Road, Jhang Bahtar",
+  phone: "0318 5197996",
+  phoneHref: "tel:+923185197996",
+  phone2: "0301 9037301",
+  phone2Href: "tel:+923019037301",
   // WhatsApp number in international format, digits only
   whatsapp: "923019037301",
-  email: "info@suncrest.pk",
+  email: "theskyhawk814@gmail.com",
   hours: "Mon to Sat, 9:00 am to 7:00 pm",
   founded: 2016,
-  founder: "Nouman",
+  founder: "Nouman Ahmed",
+  founderRole: "CEO & Sales Manager",
+  services: ["CCTV cameras", "Solar solutions", "Electric fencing", "Networking & IT products", "PABX & automation"],
   mapEmbed:
-    "https://www.google.com/maps?q=New%20City%20Wah%20Cantt&output=embed",
+    "https://www.google.com/maps?q=Bahtar%20Police%20Station%2C%20Jhang%20Bahtar&output=embed",
   socials: {
     facebook: "https://facebook.com/",
     instagram: "https://instagram.com/",
@@ -59,7 +64,7 @@ export const developer = {
 
 export const nav = [
   { href: "/solar", label: "Solar" },
-  { href: "/security", label: "CCTV & Networking" },
+  { href: "/security", label: "CCTV, Fencing & IT" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
 ];

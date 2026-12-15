@@ -17,7 +17,7 @@ const copy = {
     title: "And keep watch after the sun goes down.",
     ur: "رات بھر آپ کے گھر کی نگرانی",
     body: "Colour night-vision cameras, solid Wi‑Fi and alarms, all on your phone and all powered through the night by the same system.",
-    cta: { href: "/security", label: "See CCTV & networking" },
+    cta: { href: "/security", label: "See CCTV, fencing & IT" },
   },
 };
 
@@ -124,7 +124,7 @@ export function Hero() {
           </div>
 
           <p className={`mt-8 text-sm max-sm:hidden ${night ? "text-white/80" : "text-muted"}`}>
-            {site.stats.solarKw.toLocaleString()} kW of solar and {site.stats.cameras.toLocaleString()} cameras installed across Wah Cantt, Islamabad, Rawalpindi and Attock since {site.founded}.{" "}
+            {site.stats.solarKw.toLocaleString()} kW of solar and {site.stats.cameras.toLocaleString()} cameras installed across Jhang Bahtar, Attock, Fateh Jang, Wah Cantt and Rawalpindi since {site.founded}.{" "}
             <a href={waLink()} target="_blank" rel="noreferrer" className="font-semibold underline decoration-sun decoration-2 underline-offset-4">
               Ask us anything on WhatsApp
             </a>

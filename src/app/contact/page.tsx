@@ -3,11 +3,12 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { QuoteForm } from "@/components/QuoteForm";
 import { site, waLink } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact & free survey", description: "Book a free site survey for solar, CCTV or networking." };
+export const metadata: Metadata = { title: "Contact & free survey", description: "Book a free site survey for solar, CCTV, electric fencing, networking or PABX." };
 
 export default function ContactPage() {
   const rows = [
-    { icon: Phone, label: "Call or WhatsApp", value: site.phone, href: site.phoneHref },
+    { icon: Phone, label: "Call", value: site.phone, href: site.phoneHref },
+    { icon: Phone, label: "Call or WhatsApp", value: site.phone2, href: site.phone2Href },
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: MapPin, label: "Office", value: site.address },
     { icon: Clock, label: "Hours", value: site.hours },
