@@ -48,7 +48,7 @@ export default function Home() {
             <Reveal key={t.href} delay={i * 0.1}>
               <Link href={t.href} className="card-lift group relative block overflow-hidden rounded-[2rem] text-white">
                 <div className="relative aspect-[5/4] overflow-hidden sm:aspect-[16/11]">
-                  <ParallaxBg amount={10}>
+                  <ParallaxBg amount={16}>
                     <Image src={img(t.photo, 1400)} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition duration-[1200ms] group-hover:scale-[1.05]" />
                   </ParallaxBg>
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,36,58,.05)_15%,rgba(18,36,58,.92)_100%)]" />
