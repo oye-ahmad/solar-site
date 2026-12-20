@@ -5,7 +5,7 @@ import { ProjectCard } from "./ProjectCard";
 import { img, site, waLink } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { Faq } from "./Faq";
-import { WordsReveal } from "./Motion";
+import { Parallax, ParallaxBg, WordsReveal } from "./Motion";
 
 export function SectionHead({ title, body, align = "left" }: { title: string; body?: string; align?: "left" | "center" }) {
   return (
@@ -23,7 +23,11 @@ export function SectionHead({ title, body, align = "left" }: { title: string; bo
 export function PageHero({ title, body, photo, accent = "sun", ur }: { title: string; body: string; photo: string; accent?: "sun" | "signal"; ur?: string }) {
   return (
     <section className="grain relative isolate flex min-h-[64svh] items-end overflow-hidden pb-14 pt-36 text-white sm:min-h-[72svh] sm:pb-16">
-      <Image src={img(photo, 2000)} alt="" fill priority className="-z-20 object-cover" sizes="100vw" />
+      <div className="absolute inset-0 -z-20 overflow-hidden">
+        <ParallaxBg amount={14}>
+          <Image src={img(photo, 2000)} alt="" fill priority className="object-cover" sizes="100vw" />
+        </ParallaxBg>
+      </div>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,36,58,.35)_0%,rgba(18,36,58,.6)_55%,rgba(18,36,58,.88)_100%)]" />
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className={`mb-6 h-1.5 w-16 rounded-full ${accent === "sun" ? "bg-sun" : "bg-signal"}`} />
@@ -46,7 +50,9 @@ export function FeaturedProjects() {
       <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {pick.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.08} className={i % 2 ? "lg:mt-10" : ""}>
-            <ProjectCard p={p} tall />
+            <Parallax speed={i % 2 ? -0.08 : 0.04} className="h-full">
+              <ProjectCard p={p} tall />
+            </Parallax>
           </Reveal>
         ))}
       </div>
@@ -76,6 +82,7 @@ export function Testimonials() {
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.1}>
+              <Parallax speed={i === 1 ? -0.1 : 0} className="h-full">
               <figure className={`card-lift flex h-full flex-col justify-between rounded-[1.75rem] p-8 ${i === 1 ? "bg-navy text-white" : "bg-white"}`}>
                 <blockquote className="font-display text-xl leading-snug">“{t.quote}”</blockquote>
                 <figcaption className="mt-8 flex items-center gap-3">
@@ -86,6 +93,7 @@ export function Testimonials() {
                   </span>
                 </figcaption>
               </figure>
+              </Parallax>
             </Reveal>
           ))}
         </div>
@@ -115,12 +123,14 @@ export function CtaBand() {
   return (
     <section className="px-5 pb-24 sm:px-8">
       <div className="grain relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-sun px-6 py-16 text-navy sm:px-14 sm:py-20">
-        <svg className="absolute -right-24 -top-24 h-[28rem] w-[28rem] animate-[spin_60s_linear_infinite] opacity-20 motion-reduce:animate-none" viewBox="0 0 100 100" aria-hidden>
+        <Parallax speed={0.25} className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem]">
+        <svg className="absolute inset-0 h-[28rem] w-[28rem] animate-[spin_60s_linear_infinite] opacity-20 motion-reduce:animate-none" viewBox="0 0 100 100" aria-hidden>
           {Array.from({ length: 24 }, (_, i) => (
             <line key={i} x1="50" y1="50" x2={50 + Math.cos((i * 15 * Math.PI) / 180) * 50} y2={50 + Math.sin((i * 15 * Math.PI) / 180) * 50} stroke="#12243a" strokeWidth="0.6" />
           ))}
           <circle cx="50" cy="50" r="18" fill="#12243a" />
         </svg>
+        </Parallax>
         <div className="relative max-w-2xl">
           <h2 className="font-display t-1 font-extrabold text-balance"><WordsReveal text="Book a free survey. We will come to you." /></h2>
           <p lang="ur" className="urdu mt-2 text-xl">مفت سروے کے لیے ابھی رابطہ کریں</p>

@@ -5,7 +5,7 @@ import { SolarCalculator } from "@/components/SolarCalculator";
 import { BrandStrip, CtaBand, FaqSection, FeaturedProjects, SectionHead, Testimonials } from "@/components/Sections";
 import { Reveal } from "@/components/Reveal";
 import { photos, urduCards } from "@/lib/data";
-import { CountUp, WordsReveal } from "@/components/Motion";
+import { CountUp, DrawLine, ParallaxBg, WordsReveal } from "@/components/Motion";
 import { site } from "@/lib/site";
 import { img } from "@/lib/site";
 
@@ -47,8 +47,10 @@ export default function Home() {
           {trades.map((t, i) => (
             <Reveal key={t.href} delay={i * 0.1}>
               <Link href={t.href} className="card-lift group relative block overflow-hidden rounded-[2rem] text-white">
-                <div className="relative aspect-[5/4] sm:aspect-[16/11]">
-                  <Image src={img(t.photo, 1400)} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition duration-[1200ms] group-hover:scale-[1.05]" />
+                <div className="relative aspect-[5/4] overflow-hidden sm:aspect-[16/11]">
+                  <ParallaxBg amount={10}>
+                    <Image src={img(t.photo, 1400)} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition duration-[1200ms] group-hover:scale-[1.05]" />
+                  </ParallaxBg>
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,36,58,.05)_15%,rgba(18,36,58,.92)_100%)]" />
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-7 sm:p-10">
@@ -120,7 +122,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHead title="From first call to first sunny day" />
           <div role="list" className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
-            <div className="absolute left-0 right-0 top-6 hidden h-px bg-[linear-gradient(90deg,#ffb020,#35d0e0)] md:block" aria-hidden />
+            <DrawLine className="absolute left-0 right-0 top-6 hidden h-px bg-[linear-gradient(90deg,#ffb020,#35d0e0)] md:block" />
             {steps.map((s, i) => (
               <Reveal key={s.t} delay={i * 0.12}>
                 <div role="listitem" className="relative">

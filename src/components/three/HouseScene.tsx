@@ -1,7 +1,7 @@
 "use client";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Stars } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { ContactShadows, PerformanceMonitor, Stars } from "@react-three/drei";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 type Props = {
@@ -384,22 +384,47 @@ function Rig({ night, spin, parallax, panels }: Required<Omit<Props, "className"
       <group ref={group}>
         <House nightRef={nightRef} panels={panels} />
       </group>
-      <ContactShadows position={[0, -1.49, 0]} opacity={0.35} scale={24} blur={2.4} far={8} />
+      <ContactShadows position={[0, -1.49, 0]} opacity={0.35} scale={24} blur={2.4} far={8} resolution={256} />
     </>
   );
 }
 
+/**
+ * The scene only draws while it is on screen. Two always-running WebGL canvases
+ * (hero and calculator) were what made the page catch while scrolling.
+ * Pixel ratio also drops on its own when a device can't keep up.
+ */
 export default function HouseScene({ night, panels = 15, spin = true, parallax = true, className }: Props) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  const [dpr, setDpr] = useState(1.5);
+
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
+    io.observe(el);
+    const onVis = () => setVisible(!document.hidden && el.getBoundingClientRect().bottom > 0);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
+
   return (
-    <Canvas
-      className={className}
-      shadows
-      dpr={[1, 1.75]}
-      camera={{ position: [21, 15, 23], fov: 30, near: 0.1, far: 200 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      onCreated={({ camera }) => camera.lookAt(0, 1.2, 0)}
-    >
-      <Rig night={night} spin={spin} parallax={parallax} panels={panels} />
-    </Canvas>
+    <div ref={wrap} className={`h-full w-full ${className ?? ""}`}>
+      <Canvas
+        frameloop={visible ? "always" : "never"}
+        shadows
+        dpr={dpr}
+        camera={{ position: [21, 15, 23], fov: 30, near: 0.1, far: 200 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        onCreated={({ camera }) => camera.lookAt(0, 1.2, 0)}
+      >
+        <PerformanceMonitor onIncline={() => setDpr(Math.min(window.devicePixelRatio, 1.75))} onDecline={() => setDpr(1)} flipflops={3} onFallback={() => setDpr(1)} />
+        <Rig night={night} spin={spin} parallax={parallax} panels={panels} />
+      </Canvas>
+    </div>
   );
 }

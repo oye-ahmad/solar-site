@@ -22,7 +22,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[padding,background-color,box-shadow] duration-500 ${
         scrolled ? "bg-white/90 py-3 shadow-[0_1px_0_#dbe4ed,0_10px_30px_-20px_rgba(18,36,58,.35)] backdrop-blur-xl" : "bg-white/70 py-4 backdrop-blur-md"
       }`}
     >
