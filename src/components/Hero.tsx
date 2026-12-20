@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { gsap, MQ, useGSAP } from "@/lib/gsap";
+import { calm, gsap, MQ, useGSAP } from "@/lib/gsap";
 import { Moon, Sun } from "lucide-react";
 import { HouseScene } from "./three/Scene";
 import { site, waLink } from "@/lib/site";
@@ -47,20 +47,21 @@ export function Hero() {
         // Entrance: the 3D house rises in while the controls and buttons follow.
         gsap
           .timeline({ defaults: { duration: 1.1, ease: "expo.out" } })
-          .from("[data-hero='scene']", { autoAlpha: 0, y: 60, duration: 1.6 }, 0)
-          .from("[data-hero='intro'] > *", { autoAlpha: 0, y: 30, stagger: 0.12 }, 0.15);
+          .from("[data-hero='scene']", { autoAlpha: 0, y: 120 * calm(), duration: 1.6 }, 0)
+          .from("[data-hero='intro'] > *", { autoAlpha: 0, y: 50 * calm(), stagger: 0.12 }, 0.15);
       });
       // Scroll-out parallax: the house sinks slowly while the words rise and fade.
       const scrub = (sceneY: number, textY: number) => {
+        const k = calm();
         gsap
           .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true } })
-          .to("[data-hero='scene-wrap']", { y: sceneY }, 0)
-          .to("[data-hero='text']", { y: textY }, 0)
+          .to("[data-hero='scene-wrap']", { y: sceneY * k }, 0)
+          .to("[data-hero='text']", { y: textY * k }, 0)
           .to("[data-hero='text']", { autoAlpha: 0, duration: 0.7 }, 0);
       };
-      mm.add(MQ.desktop, () => scrub(180, -100));
-      mm.add(MQ.tablet, () => scrub(120, -70));
-      mm.add(MQ.mobile, () => scrub(80, -50));
+      mm.add(MQ.desktop, () => scrub(280, -180));
+      mm.add(MQ.tablet, () => scrub(180, -120));
+      mm.add(MQ.mobile, () => scrub(110, -70));
     },
     { scope: ref },
   );

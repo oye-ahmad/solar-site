@@ -112,9 +112,11 @@ input[type="range"].range::-moz-range-thumb {
   cursor: grab;
 }
 
+/* Windows reports "reduce motion" whenever Animation effects is off, so keep
+   things moving there, just slower and calmer, instead of switching them off. */
 @media (prefers-reduced-motion: reduce) {
-  .marquee, .ping-soft { animation: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  .marquee { animation-duration: 80s; }
+  .ping-soft { animation: none; }
 }
 
 .urdu {

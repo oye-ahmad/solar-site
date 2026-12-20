@@ -104,7 +104,7 @@ export default function SecurityPage() {
 
       <section className="mx-auto grid max-w-7xl gap-5 px-5 pb-24 sm:px-8 md:grid-cols-3">
         {[photos.rack, photos.fiber, photos.camDome].map((p, i) => (
-          <ParallaxImage key={p} src={img(p, 900)} alt="" sizes="(min-width:768px) 33vw, 100vw" amount={40} className={`aspect-[3/4] rounded-[1.75rem] shadow-lg ${i === 1 ? "md:-mt-10" : ""}`} />
+          <ParallaxImage key={p} src={img(p, 900)} alt="" sizes="(min-width:768px) 33vw, 100vw" amount={80} className={`aspect-[3/4] rounded-[1.75rem] shadow-lg ${i === 1 ? "md:-mt-10" : ""}`} />
         ))}
       </section>
 

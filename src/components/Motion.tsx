@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { Fragment, useRef, type ReactNode } from "react";
-import { gsap, MQ, useGSAP } from "@/lib/gsap";
+import { calm, gsap, MQ, useGSAP } from "@/lib/gsap";
 
 /** Thin progress bar at the very top of the page, tied to scroll position. */
 export function ScrollProgress() {
@@ -27,14 +27,13 @@ export function WordsReveal({ text, className }: { text: string; className?: str
       mm.add(MQ.motion, () => {
         // fromTo resets the server-rendered translateY(105%) to GSAP's own
         // yPercent, so the words land exactly on their baseline.
-        gsap.fromTo(inner, { y: 0, yPercent: 105 }, {
+        gsap.fromTo(inner, { y: 0, yPercent: 105 * calm() }, {
           yPercent: 0,
           duration: 1,
           stagger: 0.06,
           scrollTrigger: { trigger: ref.current, start: "top bottom-=60", once: true },
         });
       });
-      mm.add(MQ.reduce, () => gsap.set(inner, { y: 0, yPercent: 0 }));
     },
     { scope: ref },
   );
@@ -85,7 +84,7 @@ export function CountUp({ to, suffix = "", className }: { to: number; suffix?: s
 /**
  * Moves its children slower or faster than the page while it is on screen.
  * speed > 0 lags behind the scroll, speed < 0 runs ahead. Phones get half the
- * movement; reduced motion gets none.
+ * movement; reduced-motion settings get about a third.
  */
 export function Parallax({ children, speed = 0.15, className }: { children: ReactNode; speed?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -95,8 +94,8 @@ export function Parallax({ children, speed = 0.15, className }: { children: Reac
       const run = (k: number) => {
         gsap.fromTo(
           ref.current,
-          { yPercent: -speed * 100 * k },
-          { yPercent: speed * 100 * k, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } },
+          { yPercent: -speed * 100 * k * calm() },
+          { yPercent: speed * 100 * k * calm(), ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } },
         );
       };
       mm.add(MQ.desktop, () => run(1));
@@ -113,7 +112,7 @@ export function Parallax({ children, speed = 0.15, className }: { children: Reac
 }
 
 /** Photo that drifts inside its frame as you scroll past it. */
-export function ParallaxImage({ src, alt, className, sizes = "100vw", amount = 60 }: { src: string; alt: string; className?: string; sizes?: string; amount?: number }) {
+export function ParallaxImage({ src, alt, className, sizes = "100vw", amount = 100 }: { src: string; alt: string; className?: string; sizes?: string; amount?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -122,8 +121,8 @@ export function ParallaxImage({ src, alt, className, sizes = "100vw", amount = 6
       const run = (k: number) =>
         gsap.fromTo(
           layer,
-          { y: -amount * k },
-          { y: amount * k, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } },
+          { y: -amount * k * calm() },
+          { y: amount * k * calm(), ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } },
         );
       mm.add(MQ.desktop, () => run(1));
       mm.add(MQ.tablet, () => run(0.75));
@@ -152,8 +151,8 @@ export function ParallaxBg({ children, amount = 12, className }: { children: Rea
       const run = (k: number) =>
         gsap.fromTo(
           ref.current,
-          { yPercent: -amount * k },
-          { yPercent: amount * k, ease: "none", scrollTrigger: { trigger: ref.current!.parentElement, start: "top bottom", end: "bottom top", scrub: true } },
+          { yPercent: -amount * k * calm() },
+          { yPercent: amount * k * calm(), ease: "none", scrollTrigger: { trigger: ref.current!.parentElement, start: "top bottom", end: "bottom top", scrub: true } },
         );
       mm.add(MQ.desktop, () => run(1));
       mm.add(MQ.tablet, () => run(0.75));
