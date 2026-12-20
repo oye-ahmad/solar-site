@@ -1,6 +1,6 @@
 "use client";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, PerformanceMonitor, Stars } from "@react-three/drei";
+import { ContactShadows, Stars } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
@@ -392,12 +392,10 @@ function Rig({ night, spin, parallax, panels }: Required<Omit<Props, "className"
 /**
  * The scene only draws while it is on screen. Two always-running WebGL canvases
  * (hero and calculator) were what made the page catch while scrolling.
- * Pixel ratio also drops on its own when a device can't keep up.
  */
 export default function HouseScene({ night, panels = 15, spin = true, parallax = true, className }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  const [dpr, setDpr] = useState(1.5);
 
   useEffect(() => {
     const el = wrap.current;
@@ -417,12 +415,11 @@ export default function HouseScene({ night, panels = 15, spin = true, parallax =
       <Canvas
         frameloop={visible ? "always" : "never"}
         shadows
-        dpr={dpr}
+        dpr={[1, 1.5]}
         camera={{ position: [21, 15, 23], fov: 30, near: 0.1, far: 200 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ camera }) => camera.lookAt(0, 1.2, 0)}
       >
-        <PerformanceMonitor onIncline={() => setDpr(Math.min(window.devicePixelRatio, 1.75))} onDecline={() => setDpr(1)} flipflops={3} onFallback={() => setDpr(1)} />
         <Rig night={night} spin={spin} parallax={parallax} panels={panels} />
       </Canvas>
     </div>
