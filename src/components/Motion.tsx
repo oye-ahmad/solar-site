@@ -1,68 +1,182 @@
 "use client";
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useRef, type ReactNode } from "react";
+import { gsap, MQ, useGSAP } from "@/lib/gsap";
 
-/** Thin progress bar at the very top of the page. */
+/** Thin progress bar at the very top of the page, tied to scroll position. */
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const x = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
-  return <motion.div style={{ scaleX: x }} className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[linear-gradient(90deg,#f7a928,#3ec4cf)]" />;
+  const ref = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    gsap.fromTo(
+      ref.current,
+      { scaleX: 0 },
+      { scaleX: 1, ease: "none", scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: 0.3 } },
+    );
+  });
+  return <div ref={ref} style={{ transform: "scaleX(0)" }} className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[linear-gradient(90deg,#f7a928,#3ec4cf)] will-change-transform" />;
 }
 
 /** Headline that rises in word by word when it scrolls into view. */
 export function WordsReveal({ text, className }: { text: string; className?: string }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
   const words = text.split(" ");
+  useGSAP(
+    () => {
+      const inner = ref.current!.querySelectorAll<HTMLElement>("[data-w]");
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        // fromTo resets the server-rendered translateY(105%) to GSAP's own
+        // yPercent, so the words land exactly on their baseline.
+        gsap.fromTo(inner, { y: 0, yPercent: 105 }, {
+          yPercent: 0,
+          duration: 1,
+          stagger: 0.06,
+          scrollTrigger: { trigger: ref.current, start: "top bottom-=60", once: true },
+        });
+      });
+      mm.add(MQ.reduce, () => gsap.set(inner, { y: 0, yPercent: 0 }));
+    },
+    { scope: ref },
+  );
   return (
-    <motion.span
-      className={className}
-      initial={reduce ? false : "hidden"}
-      whileInView="show"
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ staggerChildren: 0.06 }}
-      aria-label={text}
-    >
+    <span ref={ref} className={className} aria-label={text}>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
-          <motion.span
-            className="inline-block"
-            variants={{ hidden: { y: "105%" }, show: { y: 0 } }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <span data-w className="inline-block will-change-transform" style={{ transform: "translateY(105%)" }}>
             {w}
-            {i < words.length - 1 ? " " : ""}
-          </motion.span>
+            {i < words.length - 1 ? " " : ""}
+          </span>
         </span>
       ))}
-    </motion.span>
+    </span>
   );
 }
 
 /** Number that counts up the first time it is seen. */
 export function CountUp({ to, suffix = "", className }: { to: number; suffix?: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const mv = useMotionValue(0);
-  const text = useTransform(mv, (v) => `${Math.round(v).toLocaleString()}${suffix}`);
-  useEffect(() => {
-    if (!inView) return;
-    const c = animate(mv, to, { duration: 1.8, ease: [0.16, 1, 0.3, 1] });
-    return c.stop;
-  }, [inView, to, mv]);
-  return <motion.span ref={ref} className={className}>{text}</motion.span>;
+  const fmt = (v: number) => `${Math.round(v).toLocaleString()}${suffix}`;
+  useGSAP(
+    () => {
+      const el = ref.current!;
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        const o = { v: 0 };
+        el.textContent = fmt(0);
+        gsap.to(o, {
+          v: to,
+          duration: 2,
+          ease: "expo.out",
+          onUpdate: () => (el.textContent = fmt(o.v)),
+          scrollTrigger: { trigger: el, start: "top bottom-=40", once: true },
+        });
+      });
+    },
+    { dependencies: [to, suffix] },
+  );
+  // Server renders the final number, so it reads correctly without JavaScript.
+  return <span ref={ref} className={`tabular-nums ${className ?? ""}`}>{fmt(to)}</span>;
 }
 
-/** Photo that drifts slightly slower than the page as you scroll. */
-export function ParallaxImage({ src, alt, className, sizes = "100vw", amount = 60 }: { src: string; alt: string; className?: string; sizes?: string; amount?: number }) {
+/**
+ * Moves its children slower or faster than the page while it is on screen.
+ * speed > 0 lags behind the scroll, speed < 0 runs ahead. Phones get half the
+ * movement; reduced motion gets none.
+ */
+export function Parallax({ children, speed = 0.15, className }: { children: ReactNode; speed?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [-amount, amount]);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      const run = (k: number) => {
+        gsap.fromTo(
+          ref.current,
+          { yPercent: -speed * 100 * k },
+          { yPercent: speed * 100 * k, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } },
+        );
+      };
+      mm.add(MQ.desktop, () => run(1));
+      mm.add(MQ.tablet, () => run(0.75));
+      mm.add(MQ.mobile, () => run(0.5));
+    },
+    { dependencies: [speed] },
+  );
   return (
-    <div ref={ref} className={`relative overflow-hidden ${className ?? ""}`}>
-      <motion.div style={{ y }} className="absolute -inset-y-[80px] inset-x-0">
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
-      </motion.div>
+    <div ref={ref} className={`will-change-transform ${className ?? ""}`}>
+      {children}
     </div>
   );
+}
+
+/** Photo that drifts inside its frame as you scroll past it. */
+export function ParallaxImage({ src, alt, className, sizes = "100vw", amount = 60 }: { src: string; alt: string; className?: string; sizes?: string; amount?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      const layer = ref.current!.firstElementChild;
+      const mm = gsap.matchMedia();
+      const run = (k: number) =>
+        gsap.fromTo(
+          layer,
+          { y: -amount * k },
+          { y: amount * k, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } },
+        );
+      mm.add(MQ.desktop, () => run(1));
+      mm.add(MQ.tablet, () => run(0.75));
+      mm.add(MQ.mobile, () => run(0.5));
+    },
+    { scope: ref, dependencies: [amount] },
+  );
+  return (
+    <div ref={ref} className={`relative overflow-hidden ${className ?? ""}`}>
+      <div className="absolute inset-x-0 will-change-transform" style={{ top: -amount, bottom: -amount }}>
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Background layer that drifts behind its section (for full-bleed hero photos
+ * and card images). Put it inside a relative, overflow-hidden parent.
+ */
+export function ParallaxBg({ children, amount = 12, className }: { children: ReactNode; amount?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      const run = (k: number) =>
+        gsap.fromTo(
+          ref.current,
+          { yPercent: -amount * k },
+          { yPercent: amount * k, ease: "none", scrollTrigger: { trigger: ref.current!.parentElement, start: "top bottom", end: "bottom top", scrub: true } },
+        );
+      mm.add(MQ.desktop, () => run(1));
+      mm.add(MQ.tablet, () => run(0.75));
+      mm.add(MQ.mobile, () => run(0.5));
+    },
+    { dependencies: [amount] },
+  );
+  // Taller than its frame by 2 × amount so the edges never show while it moves.
+  return (
+    <div ref={ref} className={`absolute inset-x-0 will-change-transform ${className ?? ""}`} style={{ top: `-${amount}%`, bottom: `-${amount}%` }}>
+      {children}
+    </div>
+  );
+}
+
+/** A line that draws itself left to right as its section scrolls through. */
+export function DrawLine({ className }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MQ.motion, () => {
+      gsap.fromTo(
+        ref.current,
+        { scaleX: 0 },
+        { scaleX: 1, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom-=120", end: "top center", scrub: 0.6 } },
+      );
+    });
+  });
+  return <div ref={ref} aria-hidden className={`origin-left ${className ?? ""}`} />;
 }

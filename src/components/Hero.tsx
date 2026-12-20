@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { gsap, MQ, useGSAP } from "@/lib/gsap";
 import { Moon, Sun } from "lucide-react";
 import { HouseScene } from "./three/Scene";
 import { site, waLink } from "@/lib/site";
@@ -38,11 +39,31 @@ export function Hero() {
   const c = copy[mode];
   const night = mode === "night";
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const sceneY = useTransform(scrollYProgress, [0, 1], [0, 160]);
-  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -80]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        // Entrance: the 3D house rises in while the controls and buttons follow.
+        gsap
+          .timeline({ defaults: { duration: 1.1, ease: "expo.out" } })
+          .from("[data-hero='scene']", { autoAlpha: 0, y: 60, duration: 1.6 }, 0)
+          .from("[data-hero='intro'] > *", { autoAlpha: 0, y: 30, stagger: 0.12 }, 0.15);
+      });
+      // Scroll-out parallax: the house sinks slowly while the words rise and fade.
+      const scrub = (sceneY: number, textY: number) => {
+        gsap
+          .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true } })
+          .to("[data-hero='scene-wrap']", { y: sceneY }, 0)
+          .to("[data-hero='text']", { y: textY }, 0)
+          .to("[data-hero='text']", { autoAlpha: 0, duration: 0.7 }, 0);
+      };
+      mm.add(MQ.desktop, () => scrub(180, -100));
+      mm.add(MQ.tablet, () => scrub(120, -70));
+      mm.add(MQ.mobile, () => scrub(80, -50));
+    },
+    { scope: ref },
+  );
 
   return (
     <section ref={ref} className={`grain relative isolate min-h-[100svh] overflow-hidden transition-colors duration-1000 ${night ? "text-white" : "text-fg"}`}>
@@ -61,12 +82,17 @@ export function Hero() {
         className={`absolute inset-0 -z-10 transition-opacity duration-1000 bg-[linear-gradient(90deg,rgba(18,36,58,.85)_0%,rgba(18,36,58,.45)_40%,rgba(18,36,58,0)_65%)] max-lg:bg-[linear-gradient(180deg,rgba(18,36,58,.9)_0%,rgba(18,36,58,.5)_50%,rgba(18,36,58,0)_75%)] ${night ? "opacity-100" : "opacity-0"}`}
       />
 
-      <motion.div style={{ y: sceneY, scale: sceneScale }} className="absolute inset-0 -z-10 max-lg:top-[50%] lg:left-[34%] [mask-image:linear-gradient(90deg,transparent_0%,#000_18%)] max-lg:[mask-image:linear-gradient(180deg,transparent_0%,#000_18%)]">
-        <HouseScene night={night ? 1 : 0} panels={15} />
-      </motion.div>
+      <div className="absolute inset-0 -z-10 max-lg:top-[50%] lg:left-[34%] [mask-image:linear-gradient(90deg,transparent_0%,#000_18%)] max-lg:[mask-image:linear-gradient(180deg,transparent_0%,#000_18%)]">
+        <div data-hero="scene-wrap" className="h-full w-full will-change-transform">
+          <div data-hero="scene" className="h-full w-full">
+            <HouseScene night={night ? 1 : 0} panels={15} />
+          </div>
+        </div>
+      </div>
 
       <div className="pointer-events-none mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-start px-5 pt-28 sm:px-8 lg:justify-center lg:pt-24">
-        <motion.div style={{ y: textY, opacity: textOpacity }} className="pointer-events-auto max-w-xl">
+        <div data-hero="text" className="pointer-events-auto max-w-xl will-change-transform">
+          <div data-hero="intro">
           <div
             role="tablist"
             aria-label="Show the house by day or by night"
@@ -129,9 +155,9 @@ export function Hero() {
               Ask us anything on WhatsApp
             </a>
           </p>
-        </motion.div>
+          </div>
+        </div>
       </div>
-
     </section>
   );
 }
