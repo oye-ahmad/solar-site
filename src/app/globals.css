@@ -32,12 +32,8 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Smooth scrolling is done by Lenis (see SmoothScroll.tsx). CSS smooth
-   scrolling fights it and makes the page catch, so it stays off. */
-html.lenis, html.lenis body { height: auto; }
-.lenis-smooth { scroll-behavior: auto !important; }
-.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis-stopped { overflow: clip; }
+/* Native scrolling only: scroll-linked animations follow the browser's own
+   scroll, which is what keeps it from catching. */
 
 body {
   background: var(--color-page);

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useRef, type ReactNode } from "react";
+import { Fragment, useRef, type ReactNode } from "react";
 import { gsap, MQ, useGSAP } from "@/lib/gsap";
 
 /** Thin progress bar at the very top of the page, tied to scroll position. */
@@ -41,12 +41,16 @@ export function WordsReveal({ text, className }: { text: string; className?: str
   return (
     <span ref={ref} className={className} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
-          <span data-w className="inline-block will-change-transform" style={{ transform: "translateY(105%)" }}>
-            {w}
-            {i < words.length - 1 ? " " : ""}
+        // The space sits between the word boxes, not inside them: a trailing
+        // space inside an inline-block is dropped, which glued words together.
+        <Fragment key={i}>
+          <span className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
+            <span data-w className="inline-block" style={{ transform: "translateY(105%)" }}>
+              {w}
+            </span>
           </span>
-        </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </span>
   );
