@@ -31,6 +31,7 @@ export const site = {
     facebook: "https://facebook.com/",
     instagram: "https://instagram.com/",
     youtube: "https://youtube.com/",
+    tiktok: "https://www.tiktok.com/@theskyhawkvision",
   },
   stats: {
     solarKw: 4800,

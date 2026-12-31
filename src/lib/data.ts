@@ -56,6 +56,11 @@ export const projects: Project[] = [
   { title: "Smart home package", place: "Gulberg Greens, Islamabad", kind: "Networking", spec: "Mesh Wi‑Fi · video door phone · smart locks", photo: photos.smartHome, year: 2023 },
 ];
 
+// Silent clips of the client's own jobs, from their TikTok account.
+// Each one needs public/videos/<file>.mp4 and a <file>.jpg poster.
+export type WorkVideo = { file: string; title: string };
+export const workVideos: WorkVideo[] = [];
+
 export const testimonials = [
   {
     quote:

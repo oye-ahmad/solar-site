@@ -6,6 +6,7 @@ import { BrandStrip, CtaBand, FaqSection, FeaturedProjects, SectionHead, Testimo
 import { Reveal } from "@/components/Reveal";
 import { photos, urduCards } from "@/lib/data";
 import { CountUp, DrawLine, ParallaxBg, WordsReveal } from "@/components/Motion";
+import { WorkVideos } from "@/components/WorkVideos";
 import { site } from "@/lib/site";
 import { img } from "@/lib/site";
 
@@ -136,6 +137,7 @@ export default function Home() {
         </div>
       </section>
 
+      <WorkVideos />
       <FeaturedProjects />
       <BrandStrip />
       <Testimonials />
