@@ -14,16 +14,45 @@ function Clip({ v }: { v: WorkVideo }) {
   useEffect(() => {
     const el = ref.current!;
     held.current = window.matchMedia("(prefers-reduced-data: reduce)").matches;
-    // Clips only download and play while they are on screen.
-    const io = new IntersectionObserver(
+    let inView = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const start = () => {
+      clearTimeout(timer);
+      if (inView && !held.current) el.play().catch(() => {});
+    };
+
+    // Buffer well before the clip is reached, so it is ready on arrival.
+    const near = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) el.pause();
-        else if (!held.current) el.play().catch(() => {});
+        if (!e.isIntersecting || held.current) return;
+        el.preload = "auto";
+        near.disconnect();
       },
-      { threshold: 0.4 },
+      { rootMargin: "1800px 600px" },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        inView = e.isIntersecting;
+        clearTimeout(timer);
+        if (!inView) el.pause();
+        // Starting with too little buffered makes the clip stutter, so the
+        // poster stays up until enough has loaded. Some phones never preload,
+        // so after a moment ask them to play anyway.
+        else if (el.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) start();
+        else timer = setTimeout(start, 2500);
+      },
+      { threshold: 0.25 },
+    );
+    el.addEventListener("canplaythrough", start);
+    near.observe(el);
+    seen.observe(el);
+    return () => {
+      clearTimeout(timer);
+      el.removeEventListener("canplaythrough", start);
+      near.disconnect();
+      seen.disconnect();
+    };
   }, []);
 
   const toggle = () => {
