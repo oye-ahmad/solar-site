@@ -59,7 +59,12 @@ export const projects: Project[] = [
 // Silent clips of the client's own jobs, from their TikTok account.
 // Each one needs public/videos/<file>.mp4 and a <file>.jpg poster.
 export type WorkVideo = { file: string; title: string };
-export const workVideos: WorkVideo[] = [];
+export const workVideos: WorkVideo[] = [
+  { file: "school-rooftop-solar", title: "Rooftop solar at Nova City School" },
+  { file: "inverter-install", title: "Fitting and wiring solar inverters" },
+  { file: "school-cctv", title: "64 cameras for Nova City School" },
+  { file: "night-vision-camera", title: "Wi‑Fi camera with colour night vision" },
+];
 
 export const testimonials = [
   {
